@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Energy Map Egypt</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'dark-primary': '#0D1117',
+              'dark-secondary': '#161B22',
+              'emerald-glow': '#00F5A0',
+              'emerald-text': '#34D399',
+              'light-gray': '#E5E7EB',
+              'medium-gray': '#6B7280',
+            },
+            fontFamily: {
+              sans: ['system-ui', 'sans-serif'],
+            },
+            boxShadow: {
+              'emerald': '0 0 15px rgba(0, 245, 160, 0.4)',
+            }
+          }
+        }
+      }
+    </script>
+    <script>
+      // This callback is invoked by the Google Maps script once it has finished loading.
+      // It dispatches a custom event to notify the React components that the API is ready.
+      function mapsApiLoaded() {
+        window.dispatchEvent(new Event('mapsApiLoaded'));
+      }
+    </script>
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDcXHCwy3PfildVl0faZEk-6ZGMGOe2abc&callback=mapsApiLoaded"></script>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.26.0",
+    "recharts": "https://aistudiocdn.com/recharts@^3.3.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-dark-primary">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
