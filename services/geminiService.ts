@@ -1,10 +1,11 @@
-
+// ملف: geminiService.ts (النسخة النهائية بعد التعديل)
 import { GoogleGenAI, Type } from "@google/genai";
 import type { SimulatorResult } from '../types';
 
-// Fix: Per Gemini API guidelines, initialize the client directly with process.env.API_KEY.
-// The availability of the API key is assumed to be handled externally.
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+// استخدام المتغير العام الموضوع في index.html أو الرجوع لـ process.env في حالة التطوير المحلي
+const apiKey = (window as any).GEMINI_API_KEY || process.env.API_KEY; 
+
+const ai = new GoogleGenAI({ apiKey: apiKey });
 
 export const getEnergyAnalysis = async (solarPanels: number, windTurbines: number): Promise<SimulatorResult | null> => {
   // Fix: Simplified prompt. Instructions for JSON output are redundant when using responseSchema.
